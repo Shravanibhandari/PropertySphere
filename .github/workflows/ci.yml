@@ -1,0 +1,16 @@
+name: PropertySphere CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up -d --build
+      - run: |
+          for i in $(seq 1 40); do curl -fsS http://localhost:13101/health && exit 0; sleep 3; done
+          exit 1
+      - run: docker compose exec -T api npm test
+      - run: docker compose run --rm analytics pytest -q
+      - if: always()
+        run: docker compose logs && docker compose down -v

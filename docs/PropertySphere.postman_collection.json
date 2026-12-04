@@ -1,0 +1,421 @@
+{
+  "info": {
+    "name": "PropertySphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:13101"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "POST /login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"tenant\", \"password\": \"PropertyDemo123!\"}"
+        }
+      }
+    },
+    {
+      "name": "POST /refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"refresh\": \"paste refresh token\"}"
+        }
+      }
+    },
+    {
+      "name": "POST /logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /reminders",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reminders",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /units",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/units",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "auth": {
+          "type": "noauth"
+        }
+      }
+    },
+    {
+      "name": "POST /units",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/units",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"New apartment\", \"city\": \"Pune\", \"kind\": \"Apartment\", \"rent\": 15000, \"area\": 700, \"lat\": 18.5, \"lon\": 73.8}"
+        }
+      }
+    },
+    {
+      "name": "POST /applications",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/applications",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"unit\": 1}"
+        }
+      }
+    },
+    {
+      "name": "GET /applications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/applications",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /applications/:id/approve",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/applications/1/approve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /applications/:id/lease",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/applications/1/lease",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"start\": \"2027-01-01\", \"end\": \"2028-01-01\", \"contract\": true}"
+        }
+      }
+    },
+    {
+      "name": "GET /leases",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/leases",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET /rent",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/rent",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /rent/:id/pay",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/rent/1/pay",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /inquiries",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/inquiries",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"unit\": 1, \"message\": \"Visit request\", \"visit\": \"2027-01-01\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /inquiries",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inquiries",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /maintenance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/maintenance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"lease\": 1, \"description\": \"Repair request\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /maintenance",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/maintenance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /maintenance/:id/resolve",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/maintenance/1/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"cost\": 100}"
+        }
+      }
+    },
+    {
+      "name": "GET /analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /leases/:id/renew",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/leases/1/renew",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"end\": \"2029-01-01\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /documents",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /documents",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/documents",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"lease\": 1, \"name\": \"Agreement\", \"content\": \"Demo agreement\"}"
+        }
+      }
+    },
+    {
+      "name": "GET /documents/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/documents/1",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST /maintenance/:id/assign",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/maintenance/1/assign",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"priority\": \"High\", \"assignee\": \"Technician\"}"
+        }
+      }
+    }
+  ]
+}
